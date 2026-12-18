@@ -1,6 +1,27 @@
 User-agent: *
 Allow: /
 
+# AI 검색 로봇 - 답변에 cckit.net 을 인용할 수 있게 허용
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+# 이름난 학습 로봇 - 공개 소개 페이지뿐이라 허용
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+Allow: /
+
+# 무분별하게 긁어 가는 로봇 - 차단
+User-agent: Bytespider
+User-agent: Amazonbot
+Disallow: /
+
 Sitemap: https://cckit.net/sitemap.xml
 
 #DaumWebMasterTool:b98a657499df1b7046ddbb3dfa50c47006f381b47048298dedd71c451acb6249:51hRLgTJBLVdxbR1mhmmuw==
