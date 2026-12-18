@@ -23,5 +23,6 @@ User-agent: Amazonbot
 Disallow: /
 
 Sitemap: https://cckit.net/sitemap.xml
+Sitemap: https://cckit.net/feed.xml
 
 #DaumWebMasterTool:b98a657499df1b7046ddbb3dfa50c47006f381b47048298dedd71c451acb6249:51hRLgTJBLVdxbR1mhmmuw==
