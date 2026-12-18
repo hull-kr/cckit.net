@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCKit - Claude Code on Windows and Mac, set up in one go</title>
+<meta name="description" content="CCKit sets up Claude Code on Windows and Mac in one step and gives you a control panel to open, close, resume and remote-control your sessions.">
+<meta property="og:title" content="CCKit - Claude Code on Windows and Mac, set up in one go">
+<meta property="og:description" content="One installer for Node.js, Git, Python and Claude Code, plus a control panel for every session.">
+<meta property="og:image" content="https://cckit.net/images/panel.png">
+<meta property="og:url" content="https://cckit.net/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%238B6CF6'/><path d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="CCKit home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z"/></svg>
+    CCKit
+  </a>
+  <nav aria-label="Main">
+    <a href="#why">Why</a>
+    <a href="#start">Get started</a>
+    <a href="#features">Features</a>
+    <a href="https://github.com/hull-kr/Claude-Code-Kit">GitHub</a>
+    <a href="https://github.com/hull-kr/Claude-Code-Kit/blob/main/README.ko.md" lang="ko">한국어</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <p class="replaced" aria-label="Commands CCKit types for you">
+      <s>claude --resume</s> <s>/remote-control</s> <s>/bg</s> <s>/rename</s> <s>claude agents</s>
+    </p>
+    <h1>Claude Code, without the setup fight.</h1>
+    <p class="lede">CCKit sets up Node.js, Git, Python and Claude Code for you, then gives you a control panel in the Windows tray or the Mac menu bar. Open, close, resume, rename and remote-control your sessions with a click instead of a command.</p>
+    <div class="cta">
+      <a class="btn primary" id="btn-win" href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.exe">Download for Windows</a>
+      <a class="btn" id="btn-mac" href="#start" data-os="mac">Install on Mac</a>
+    </div>
+    <p class="meta">Free. Windows 10 and 11, macOS 12 or later on Apple Silicon and Intel. <span id="ver"></span></p>
+  </section>
+
+  <figure class="shot">
+    <img src="images/panel.png" width="2600" height="1040" alt="The CCKit control panel listing five Claude Code sessions with their group, state, folder, remote status and Close or To bg buttons">
+  </figure>
+
+  <section class="why" id="why">
+    <h2>Why it was built</h2>
+    <div class="why-body">
+      <p>CCKit was made by a Claude Code and AI agent instructor who got fed up with installation.</p>
+      <p>Claude Code is meant to be used in the terminal. Non-developers who were new to it often ran into trouble while installing, and each time it could eat <strong>2&ndash;3 hours</strong> out of the actual class.</p>
+      <p>So it became a single installer that sets everything up. As it was used in class, session management and many other features turned out to be needed too, and it is still being updated.</p>
+    </div>
+  </section>
+
+  <section class="start" id="start">
+    <h2>Get started</h2>
+    <div class="tabs" role="tablist" aria-label="Choose your computer">
+      <button role="tab" id="tab-win" aria-controls="pane-win" aria-selected="true">Windows</button>
+      <button role="tab" id="tab-mac" aria-controls="pane-mac" aria-selected="false" tabindex="-1">Mac</button>
+    </div>
+
+    <div class="pane" id="pane-win" role="tabpanel" aria-labelledby="tab-win">
+      <ol class="steps">
+        <li>
+          <h3>Download and run the installer</h3>
+          <p><a href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.exe">CCKitSetup.exe</a> may trigger a blue SmartScreen warning because the app is new. Click <b>More info</b>, then <b>Run anyway</b>. If Chrome blocks the file, get the <a href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.zip">zip</a>.</p>
+          <img src="images/smartscreen.png" width="1040" height="485" loading="lazy" alt="Windows SmartScreen dialog with the More info link and the Run anyway button">
+        </li>
+        <li>
+          <h3>Let it install what Claude Code needs</h3>
+          <p>Node.js, Git, Python and Claude Code come from their official sites, and PATH is set for you. Anything already installed is skipped.</p>
+          <img src="images/setup-tasks.png" width="1100" height="640" loading="lazy" alt="The installer page with checkboxes for Node.js, Git, Python and Claude Code">
+        </li>
+        <li>
+          <h3>Open the panel from the tray</h3>
+          <p>Click the CCKit icon in the system tray. Start a new session, or pick a closed one and carry on where you left off.</p>
+          <img src="images/tray.png" width="738" height="355" loading="lazy" alt="The CCKit tray menu next to the Windows clock">
+        </li>
+      </ol>
+    </div>
+
+    <div class="pane" id="pane-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
+      <ol class="steps">
+        <li>
+          <h3>Paste one line into Terminal</h3>
+          <p>Open Terminal, paste this and press Return. The right build for Apple Silicon or Intel is picked for you.</p>
+          <div class="cmd">
+            <code id="mac-cmd">curl -fsSL https://github.com/hull-kr/Claude-Code-Kit-Mac/releases/latest/download/install.sh | bash</code>
+            <button type="button" class="copy" data-copy="mac-cmd">Copy</button>
+          </div>
+          <p class="note">Installing from Terminal avoids the "unidentified developer" block. Run the same line again to update.</p>
+        </li>
+        <li>
+          <h3>Open the panel from the menu bar</h3>
+          <p>Click the ✦ icon at the top right of the screen and choose <b>Control Panel</b>. The first time you open a session, click <b>Allow</b> when macOS asks to let CCKit control Terminal.</p>
+        </li>
+        <li>
+          <h3>Install what Claude Code needs</h3>
+          <p>In <b>Settings</b>, the Prerequisites section shows Node.js, Python, Git and Claude Code. One click installs each, using Homebrew and Anthropic's official script.</p>
+          <img src="images/mac-settings-prereq.png" width="1440" height="728" loading="lazy" alt="CCKit for Mac settings with Install buttons for Node.js and Claude Code">
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2>What it does</h2>
+
+    <div class="group">
+      <h3>Setup</h3>
+      <dl>
+        <dt>Prerequisite installer</dt><dd>Downloads Node.js, Git, Python and Claude Code from their official sites and registers PATH.</dd>
+        <dt>Repair PATH</dt><dd>When <code>claude</code> or <code>node</code> can't be found, finds where they are installed and adds them back.</dd>
+        <dt><code>ccd</code> shortcut</dt><dd>Type <code>ccd</code> in any folder to start Claude Code without permission prompts.</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>Login and API keys</h3>
+      <dl>
+        <dt>Login check</dt><dd>See and start your subscription login, and check, save or clear API keys.</dd>
+        <dt>Per-session API</dt><dd>Save OpenRouter and Anthropic keys as profiles, and open each session with its own key and model.</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>Opening sessions</h3>
+      <dl>
+        <dt>New session</dt><dd>Pick a folder, a name, remote control, Managed and an API profile, then open it in one step.</dd>
+        <dt>Open closed sessions</dt><dd>Choose a past session from the list and continue the conversation, no <code>claude --resume</code> needed.</dd>
+        <dt>Managed and Resume all</dt><dd>Keep the sessions you use every day in Managed and reopen them all at once.</dd>
+        <dt>Restore after reboot</dt><dd>Sessions that were open before a reboot come back when you sign in. (Windows)</dd>
+        <dt>Open from the app</dt><dd>Say "open the shop-api session with CCKit" in the Claude mobile or desktop app, and it opens on your PC.</dd>
+        <dt>Code Mode</dt><dd>Start a new session in Claude Code's experimental Code Mode.</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>Managing sessions</h3>
+      <dl>
+        <dt>Control panel</dt><dd>Managed, Open, Closed and All tabs, with state colors and actions on many sessions at once.</dd>
+        <dt>Groups and search</dt><dd>Sort sessions into colored groups and find them by title, folder or group.</dd>
+        <dt>Right-click menu</dt><dd>Restart, remote control, Managed, To bg, open folder and copy session ID, all in one place.</dd>
+        <dt>To bg and Show view</dt><dd>Send a session to the background with no window, and bring it back on screen when you need it.</dd>
+        <dt>Subagents</dt><dd>Click "Sub N" in the State column to see which agents are at work.</dd>
+        <dt>Rename</dt><dd>Double-click a title to rename the session.</dd>
+        <dt>Retention</dt><dd>Change how long Claude Code keeps conversations. Deleted ones are marked Expired.</dd>
+        <dt>Desktop app sessions</dt><dd>Sessions from the Claude Code desktop app show up in the list too.</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>Remote control</h3>
+      <dl>
+        <dt>One toggle</dt><dd>Drive your computer's sessions from your phone or from claude.ai/code. Turn it on or off per session.</dd>
+        <dt>Comes back on reopen</dt><dd>A session closed with remote control on gets it back when you open it again.</dd>
+        <dt>Stays awake</dt><dd>Keeps the computer from sleeping and keeps idle remote sessions connected.</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>Everyday extras</h3>
+      <dl>
+        <dt>Image paste</dt><dd>Take a screenshot, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> (<kbd>⌃</kbd><kbd>⇧</kbd><kbd>V</kbd> on Mac), and the image is saved and its path typed into the terminal.</dd>
+        <dt>Notices and updates</dt><dd>Read CCKit news in the panel and install updates from a popup.</dd>
+        <dt>Four languages</dt><dd>English, Korean, Japanese and Chinese.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="remote">
+    <div>
+      <h2>Your computer's sessions, on your phone</h2>
+      <p>Turn on remote control for a session and it appears at claude.ai/code and in the Claude app. Keep working from the couch, the train or another room.</p>
+    </div>
+    <img src="images/remote-5-web.png" width="1202" height="801" loading="lazy" alt="A CCKit session opened from claude.ai/code in a web browser">
+  </section>
+
+  <section class="last">
+    <h2>Ready when you are</h2>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.exe">Download for Windows</a>
+      <a class="btn" href="#start" data-os="mac">Install on Mac</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Made by a Claude Code instructor in Korea. Not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+  <p><a href="https://github.com/hull-kr/Claude-Code-Kit">GitHub</a> <a href="https://github.com/hull-kr/Claude-Code-Kit/releases">Releases</a> <a href="https://github.com/hull-kr/Claude-Code-Kit/blob/main/README.ko.md" lang="ko">한국어 설명서</a> <a href="https://github.com/hull-kr/Claude-Code-Kit-Mac">Mac on GitHub</a></p>
+</footer>
+
+<script>
+fetch("https://api.github.com/repos/hull-kr/Claude-Code-Kit/releases/latest")
+  .then(r => r.ok ? r.json() : null)
+  .then(j => { if (j && j.tag_name) document.getElementById("ver").textContent = "Latest: " + j.tag_name + "."; })
+  .catch(() => {});
+
+// 탭 - 고르면 그 운영체제 설치 순서만 보인다
+const tabs = [document.getElementById("tab-win"), document.getElementById("tab-mac")];
+function pick(os, focus) {
+  tabs.forEach(t => {
+    const on = t.id === "tab-" + os;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    if (on && focus) t.focus();
+  });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => pick(t.id.slice(4)));
+  t.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") pick(tabs[(i + 1) % 2].id.slice(4), true);
+  });
+});
+document.querySelectorAll('[data-os="mac"]').forEach(a => a.addEventListener("click", () => pick("mac")));
+
+// 맥에서 열면 맥 단추를 앞세운다
+if (/Mac/i.test(navigator.platform || navigator.userAgent)) {
+  pick("mac");
+  const w = document.getElementById("btn-win"), m = document.getElementById("btn-mac");
+  w.classList.remove("primary"); m.classList.add("primary");
+  m.parentNode.insertBefore(m, w);
+}
+
+// 명령 복사
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(() => {
+    b.textContent = "Copied";
+    setTimeout(() => b.textContent = "Copy", 1600);
+  });
+}));
+</script>
+</body>
+</html>
