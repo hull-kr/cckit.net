@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCKit - 윈도우·맥에서 Claude Code를 한 번에 설치</title>
+<meta name="description" content="CCKit는 윈도우와 맥에 Claude Code를 한 번에 설치하고, 세션을 열고 닫고 이어서 열고 원격으로 조종하는 컨트롤 패널을 줍니다.">
+<meta property="og:title" content="CCKit - 윈도우·맥에서 Claude Code를 한 번에 설치">
+<meta property="og:description" content="Node.js, Git, Python, Claude Code를 설치 파일 하나로. 모든 세션을 다루는 컨트롤 패널까지.">
+<meta property="og:image" content="https://cckit.net/images/panel.png">
+<meta property="og:url" content="https://cckit.net/ko/">
+<link rel="canonical" href="https://cckit.net/ko/">
+<link rel="alternate" hreflang="en" href="https://cckit.net/">
+<link rel="alternate" hreflang="ko" href="https://cckit.net/ko/">
+<link rel="alternate" hreflang="ja" href="https://cckit.net/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://cckit.net/zh/">
+<link rel="alternate" hreflang="x-default" href="https://cckit.net/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%238B6CF6'/><path d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="CCKit 처음으로">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z"/></svg>
+    CCKit
+  </a>
+  <nav aria-label="주 메뉴">
+    <a href="#why">만든 이유</a>
+    <a href="#start">시작하기</a>
+    <a href="#features">기능</a>
+    <a href="https://github.com/hull-kr/Claude-Code-Kit">GitHub</a>
+    <span class="langs" role="group" aria-label="언어">
+      <a href="/" hreflang="en" lang="en">EN</a>
+      <a href="/ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a>
+      <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+      <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+    </span>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <p class="replaced" aria-label="CCKit가 대신 입력해 주는 명령">
+      <s>claude --resume</s> <s>/remote-control</s> <s>/bg</s> <s>/rename</s> <s>claude agents</s>
+    </p>
+    <h1>설치 씨름 없이 Claude Code를.</h1>
+    <p class="lede">CCKit가 Node.js, Git, Python, Claude Code를 대신 설치하고, 윈도우 트레이나 맥 메뉴 막대에 컨트롤 패널을 띄워 줍니다. 세션 열기, 닫기, 이어서 열기, 이름 바꾸기, 원격 조종을 명령어 대신 클릭 한 번으로 합니다.</p>
+    <div class="cta">
+      <a class="btn primary" id="btn-win" href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.exe">윈도우용 내려받기</a>
+      <a class="btn" id="btn-mac" href="#start" data-os="mac">맥에 설치</a>
+    </div>
+    <p class="meta">무료. 윈도우 10·11, 맥OS 12 이상(애플 실리콘·인텔). <span id="ver"></span></p>
+  </section>
+
+  <figure class="shot">
+    <img src="../images/panel.png" width="2600" height="1040" alt="Claude Code 세션 다섯 개가 그룹, 상태, 폴더, 리모트 여부와 닫기·bg 전환 단추와 함께 나열된 CCKit 컨트롤 패널">
+  </figure>
+
+  <section class="why" id="why">
+    <h2>만든 이유</h2>
+    <div class="why-body">
+      <p>CCKit는 설치 때문에 속을 끓이던 Claude Code·AI 에이전트 강사가 만들었습니다.</p>
+      <p>Claude Code는 터미널에서 쓰는 도구입니다. 처음 접하는 비개발자들은 설치하다 막히는 일이 잦았고, 그때마다 실제 수업 시간을 <strong>2~3시간</strong>씩 까먹었습니다.</p>
+      <p>그래서 한 번에 다 설치해 주는 설치 파일 하나로 만들었습니다. 수업에서 쓰다 보니 세션 관리를 비롯해 여러 기능이 더 필요해졌고, 지금도 계속 업데이트하고 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="start" id="start">
+    <h2>시작하기</h2>
+    <div class="tabs" role="tablist" aria-label="컴퓨터 고르기">
+      <button role="tab" id="tab-win" aria-controls="pane-win" aria-selected="true">윈도우</button>
+      <button role="tab" id="tab-mac" aria-controls="pane-mac" aria-selected="false" tabindex="-1">맥</button>
+    </div>
+
+    <div class="pane" id="pane-win" role="tabpanel" aria-labelledby="tab-win">
+      <ol class="steps">
+        <li>
+          <h3>설치 파일을 내려받아 실행</h3>
+          <p><a href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.exe">CCKitSetup.exe</a>은 새 프로그램이라 파란 SmartScreen 경고가 뜰 수 있습니다. <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 누르세요. 크롬이 파일을 막으면 <a href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.zip">zip</a>으로 받으세요.</p>
+          <img src="../images/smartscreen.png" width="1040" height="485" loading="lazy" alt="추가 정보 링크와 실행 단추가 있는 윈도우 SmartScreen 창">
+        </li>
+        <li>
+          <h3>Claude Code에 필요한 것을 설치</h3>
+          <p>Node.js, Git, Python, Claude Code를 각 공식 사이트에서 받아 설치하고 PATH도 잡아 줍니다. 이미 깔린 것은 건너뜁니다.</p>
+          <img src="../images/setup-tasks.png" width="1100" height="640" loading="lazy" alt="Node.js, Git, Python, Claude Code 체크 상자가 있는 설치 화면">
+        </li>
+        <li>
+          <h3>트레이에서 패널 열기</h3>
+          <p>시스템 트레이의 CCKit 아이콘을 누르세요. 새 세션을 시작하거나, 닫힌 세션을 골라 하던 곳부터 이어서 할 수 있습니다.</p>
+          <img src="../images/tray.png" width="738" height="355" loading="lazy" alt="윈도우 시계 옆의 CCKit 트레이 메뉴">
+        </li>
+      </ol>
+    </div>
+
+    <div class="pane" id="pane-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
+      <ol class="steps">
+        <li>
+          <h3>터미널에 한 줄 붙여 넣기</h3>
+          <p>터미널을 열고 이 줄을 붙여 넣은 뒤 Return을 누르세요. 애플 실리콘·인텔에 맞는 판이 알아서 골라집니다.</p>
+          <div class="cmd">
+            <code id="mac-cmd">curl -fsSL https://github.com/hull-kr/Claude-Code-Kit-Mac/releases/latest/download/install.sh | bash</code>
+            <button type="button" class="copy" data-copy="mac-cmd">복사</button>
+          </div>
+          <p class="note">터미널로 설치하면 「확인되지 않은 개발자」 차단을 피할 수 있습니다. 업데이트할 때도 같은 줄을 다시 실행하면 됩니다.</p>
+        </li>
+        <li>
+          <h3>메뉴 막대에서 패널 열기</h3>
+          <p>화면 오른쪽 위의 ✦ 아이콘을 누르고 <b>컨트롤 패널</b>을 고르세요. 처음 세션을 열 때 맥OS가 CCKit의 터미널 제어를 허용할지 물으면 <b>허용</b>을 누르세요.</p>
+        </li>
+        <li>
+          <h3>Claude Code에 필요한 것 설치</h3>
+          <p><b>설정</b>의 선행 프로그램 칸에 Node.js, Python, Git, Claude Code가 나옵니다. Homebrew와 Anthropic 공식 스크립트로 하나씩 클릭 한 번에 설치합니다.</p>
+          <img src="../images/mac-settings-prereq.png" width="1440" height="728" loading="lazy" alt="Node.js와 Claude Code 설치 단추가 있는 맥용 CCKit 설정 화면">
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2>할 수 있는 일</h2>
+
+    <div class="group">
+      <h3>설치</h3>
+      <dl>
+        <dt>선행 프로그램 설치</dt><dd>Node.js, Git, Python, Claude Code를 공식 사이트에서 받아 설치하고 PATH에 등록합니다.</dd>
+        <dt>PATH 복구</dt><dd><code>claude</code>나 <code>node</code>를 못 찾을 때, 설치된 곳을 찾아 다시 넣어 줍니다.</dd>
+        <dt><code>ccd</code> 단축 명령</dt><dd>아무 폴더에서나 <code>ccd</code>를 치면 권한 확인 없이 Claude Code가 시작됩니다.</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>로그인과 API 키</h3>
+      <dl>
+        <dt>로그인 확인</dt><dd>구독 로그인 상태를 보고 바로 로그인하며, API 키를 확인·저장·삭제합니다.</dd>
+        <dt>세션별 API</dt><dd>OpenRouter와 Anthropic 키를 프로필로 저장해 두고, 세션마다 다른 키와 모델로 엽니다.</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>세션 열기</h3>
+      <dl>
+        <dt>새 세션 만들기</dt><dd>폴더, 이름, 리모트 컨트롤, 관리 세션, API 프로필을 골라 한 번에 엽니다.</dd>
+        <dt>닫힌 세션 열기</dt><dd>목록에서 지난 세션을 골라 대화를 이어 갑니다. <code>claude --resume</code>을 칠 필요가 없습니다.</dd>
+        <dt>관리 세션과 전체 이어서 열기</dt><dd>매일 쓰는 세션을 관리 세션에 넣어 두고 한꺼번에 다시 엽니다.</dd>
+        <dt>재부팅 뒤 복원</dt><dd>재부팅 전에 열려 있던 세션이 로그인하면 다시 열립니다. (윈도우)</dd>
+        <dt>앱에서 열기</dt><dd>Claude 모바일·데스크톱 앱에서 「CCKit로 shop-api 세션 열어 줘」라고 하면 PC에서 열립니다.</dd>
+        <dt>코드 모드</dt><dd>Claude Code의 실험 기능인 코드 모드로 새 세션을 시작합니다.</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>세션 관리</h3>
+      <dl>
+        <dt>컨트롤 패널</dt><dd>관리·열린 세션·닫힌 세션·전체 탭과 상태 색, 여러 세션을 한꺼번에 다루는 동작.</dd>
+        <dt>그룹과 검색</dt><dd>세션을 색깔 그룹으로 나누고 제목, 폴더, 그룹으로 찾습니다.</dd>
+        <dt>오른쪽 클릭 메뉴</dt><dd>다시 시작, 리모트 컨트롤, 관리 세션, bg 전환, 폴더 열기, 세션ID 복사를 한곳에서.</dd>
+        <dt>bg 전환과 화면표시</dt><dd>세션을 창 없이 백그라운드로 돌리고, 필요할 때 다시 화면에 띄웁니다.</dd>
+        <dt>서브에이전트</dt><dd>상태 칸의 「서브 N」을 누르면 어떤 에이전트가 일하는지 보입니다.</dd>
+        <dt>이름 바꾸기</dt><dd>제목을 두 번 누르면 세션 이름을 바꿀 수 있습니다.</dd>
+        <dt>보관 기간</dt><dd>Claude Code가 대화를 얼마나 오래 보관할지 바꿉니다. 지워진 대화는 기간만료로 표시됩니다.</dd>
+        <dt>데스크톱 앱 세션</dt><dd>Claude Code 데스크톱 앱에서 연 세션도 목록에 나옵니다.</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>리모트 컨트롤</h3>
+      <dl>
+        <dt>스위치 하나</dt><dd>컴퓨터의 세션을 휴대폰이나 claude.ai/code에서 조종합니다. 세션마다 켜고 끕니다.</dd>
+        <dt>다시 열면 되살아남</dt><dd>리모트 컨트롤을 켠 채 닫은 세션은 다시 열 때 리모트도 다시 켜집니다.</dd>
+        <dt>잠들지 않게</dt><dd>컴퓨터가 절전으로 들어가지 않게 하고, 쉬고 있는 리모트 세션도 연결을 유지합니다.</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>매일 쓰는 편의 기능</h3>
+      <dl>
+        <dt>이미지 붙여 넣기</dt><dd>화면을 캡처하고 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>(맥은 <kbd>⌃</kbd><kbd>⇧</kbd><kbd>V</kbd>)를 누르면 그림이 저장되고 그 경로가 터미널에 입력됩니다.</dd>
+        <dt>공지와 업데이트</dt><dd>패널에서 CCKit 소식을 읽고, 알림 창에서 업데이트를 설치합니다.</dd>
+        <dt>4개 언어</dt><dd>영어, 한국어, 일본어, 중국어.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="remote">
+    <div>
+      <h2>컴퓨터의 세션을 휴대폰에서</h2>
+      <p>세션의 리모트 컨트롤을 켜면 claude.ai/code와 Claude 앱에 나타납니다. 소파에서도, 지하철에서도, 다른 방에서도 하던 일을 이어 가세요.</p>
+    </div>
+    <img src="../images/remote-5-web.png" width="1202" height="801" loading="lazy" alt="웹 브라우저의 claude.ai/code에서 연 CCKit 세션">
+  </section>
+
+  <section class="last">
+    <h2>준비되셨다면 바로</h2>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.exe">윈도우용 내려받기</a>
+      <a class="btn" href="#start" data-os="mac">맥에 설치</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>한국의 Claude Code 강사가 만들었습니다. Anthropic과는 관계가 없습니다. Claude와 Claude Code는 Anthropic의 상표입니다.</p>
+  <p><a href="https://github.com/hull-kr/Claude-Code-Kit">GitHub</a> <a href="https://github.com/hull-kr/Claude-Code-Kit/releases">릴리즈</a> <a href="https://github.com/hull-kr/Claude-Code-Kit/blob/main/README.ko.md" lang="ko">한국어 설명서</a> <a href="https://github.com/hull-kr/Claude-Code-Kit-Mac">맥판 GitHub</a></p>
+</footer>
+
+<script>
+fetch("https://api.github.com/repos/hull-kr/Claude-Code-Kit/releases/latest")
+  .then(r => r.ok ? r.json() : null)
+  .then(j => { if (j && j.tag_name) document.getElementById("ver").textContent = "최신: " + j.tag_name; })
+  .catch(() => {});
+
+// 탭 - 고르면 그 운영체제 설치 순서만 보인다
+const tabs = [document.getElementById("tab-win"), document.getElementById("tab-mac")];
+function pick(os, focus) {
+  tabs.forEach(t => {
+    const on = t.id === "tab-" + os;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    if (on && focus) t.focus();
+  });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => pick(t.id.slice(4)));
+  t.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") pick(tabs[(i + 1) % 2].id.slice(4), true);
+  });
+});
+document.querySelectorAll('[data-os="mac"]').forEach(a => a.addEventListener("click", () => pick("mac")));
+
+// 맥에서 열면 맥 단추를 앞세운다
+if (/Mac/i.test(navigator.platform || navigator.userAgent)) {
+  pick("mac");
+  const w = document.getElementById("btn-win"), m = document.getElementById("btn-mac");
+  w.classList.remove("primary"); m.classList.add("primary");
+  m.parentNode.insertBefore(m, w);
+}
+
+// 명령 복사
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(() => {
+    b.textContent = "복사됨";
+    setTimeout(() => b.textContent = "복사", 1600);
+  });
+}));
+</script>
+</body>
+</html>

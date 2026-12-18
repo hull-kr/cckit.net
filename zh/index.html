@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCKit - 在 Windows 和 Mac 上一键安装 Claude Code</title>
+<meta name="description" content="CCKit 一步完成 Windows 和 Mac 上的 Claude Code 安装，并提供控制面板，用来打开、关闭、继续和远程控制会话。">
+<meta property="og:title" content="CCKit - 在 Windows 和 Mac 上一键安装 Claude Code">
+<meta property="og:description" content="一个安装程序搞定 Node.js、Git、Python 和 Claude Code，外加管理所有会话的控制面板。">
+<meta property="og:image" content="https://cckit.net/images/panel.png">
+<meta property="og:url" content="https://cckit.net/zh/">
+<link rel="canonical" href="https://cckit.net/zh/">
+<link rel="alternate" hreflang="en" href="https://cckit.net/">
+<link rel="alternate" hreflang="ko" href="https://cckit.net/ko/">
+<link rel="alternate" hreflang="ja" href="https://cckit.net/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://cckit.net/zh/">
+<link rel="alternate" hreflang="x-default" href="https://cckit.net/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%238B6CF6'/><path d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="CCKit 首页">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z"/></svg>
+    CCKit
+  </a>
+  <nav aria-label="主菜单">
+    <a href="#why">开发缘由</a>
+    <a href="#start">开始使用</a>
+    <a href="#features">功能</a>
+    <a href="https://github.com/hull-kr/Claude-Code-Kit">GitHub</a>
+    <span class="langs" role="group" aria-label="语言">
+      <a href="/" hreflang="en" lang="en">EN</a>
+      <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
+      <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+      <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">中文</a>
+    </span>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <p class="replaced" aria-label="CCKit 替你输入的命令">
+      <s>claude --resume</s> <s>/remote-control</s> <s>/bg</s> <s>/rename</s> <s>claude agents</s>
+    </p>
+    <h1>不再为安装发愁的 Claude Code。</h1>
+    <p class="lede">CCKit 帮你安装 Node.js、Git、Python 和 Claude Code，并在 Windows 托盘或 Mac 菜单栏放一个控制面板。打开、关闭、继续、重命名和远程控制会话，点一下即可，不用敲命令。</p>
+    <div class="cta">
+      <a class="btn primary" id="btn-win" href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.exe">下载 Windows 版</a>
+      <a class="btn" id="btn-mac" href="#start" data-os="mac">在 Mac 上安装</a>
+    </div>
+    <p class="meta">免费。Windows 10、11，macOS 12 及以上(Apple 芯片和 Intel)。<span id="ver"></span></p>
+  </section>
+
+  <figure class="shot">
+    <img src="../images/panel.png" width="2600" height="1040" alt="CCKit 控制面板，列出五个 Claude Code 会话及其分组、状态、文件夹、远程状态和“关闭”“转后台”按钮">
+  </figure>
+
+  <section class="why" id="why">
+    <h2>开发缘由</h2>
+    <div class="why-body">
+      <p>CCKit 出自一位被安装问题折腾够了的 Claude Code 与 AI 智能体讲师之手。</p>
+      <p>Claude Code 是在终端里使用的工具。初次接触的非开发者常在安装时卡住，每次都可能吃掉 <strong>2~3 小时</strong>的上课时间。</p>
+      <p>于是把它做成了一个一次装好全部的安装程序。在课堂上用着用着，又发现需要会话管理等许多功能，现在仍在持续更新。</p>
+    </div>
+  </section>
+
+  <section class="start" id="start">
+    <h2>开始使用</h2>
+    <div class="tabs" role="tablist" aria-label="选择你的电脑">
+      <button role="tab" id="tab-win" aria-controls="pane-win" aria-selected="true">Windows</button>
+      <button role="tab" id="tab-mac" aria-controls="pane-mac" aria-selected="false" tabindex="-1">Mac</button>
+    </div>
+
+    <div class="pane" id="pane-win" role="tabpanel" aria-labelledby="tab-win">
+      <ol class="steps">
+        <li>
+          <h3>下载并运行安装程序</h3>
+          <p><a href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.exe">CCKitSetup.exe</a> 是新程序，可能会弹出蓝色的 SmartScreen 警告。点击<b>更多信息</b>，再点<b>仍要运行</b>。如果 Chrome 拦截了文件，请下载 <a href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.zip">zip</a>。</p>
+          <img src="../images/smartscreen.png" width="1040" height="485" loading="lazy" alt="带有“更多信息”链接和“仍要运行”按钮的 Windows SmartScreen 对话框">
+        </li>
+        <li>
+          <h3>安装 Claude Code 所需的一切</h3>
+          <p>Node.js、Git、Python 和 Claude Code 都从各自官网获取，并自动设置 PATH。已安装的会跳过。</p>
+          <img src="../images/setup-tasks.png" width="1100" height="640" loading="lazy" alt="带有 Node.js、Git、Python 和 Claude Code 复选框的安装界面">
+        </li>
+        <li>
+          <h3>从托盘打开面板</h3>
+          <p>点击系统托盘里的 CCKit 图标。可以新建会话，也可以选一个已关闭的会话接着上次继续。</p>
+          <img src="../images/tray.png" width="738" height="355" loading="lazy" alt="Windows 时钟旁的 CCKit 托盘菜单">
+        </li>
+      </ol>
+    </div>
+
+    <div class="pane" id="pane-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
+      <ol class="steps">
+        <li>
+          <h3>在终端粘贴一行命令</h3>
+          <p>打开终端，粘贴这行命令并按 Return。会自动选择适合 Apple 芯片或 Intel 的版本。</p>
+          <div class="cmd">
+            <code id="mac-cmd">curl -fsSL https://github.com/hull-kr/Claude-Code-Kit-Mac/releases/latest/download/install.sh | bash</code>
+            <button type="button" class="copy" data-copy="mac-cmd">复制</button>
+          </div>
+          <p class="note">通过终端安装可以避开“无法验证开发者”的拦截。更新时再运行同一行即可。</p>
+        </li>
+        <li>
+          <h3>从菜单栏打开面板</h3>
+          <p>点击屏幕右上角的 ✦ 图标，选择<b>控制面板</b>。第一次打开会话时，macOS 会询问是否允许 CCKit 控制终端，请点<b>允许</b>。</p>
+        </li>
+        <li>
+          <h3>安装 Claude Code 所需程序</h3>
+          <p><b>设置</b>的“前置程序”部分列出 Node.js、Python、Git 和 Claude Code。借助 Homebrew 和 Anthropic 官方脚本，每个点一下就能安装。</p>
+          <img src="../images/mac-settings-prereq.png" width="1440" height="728" loading="lazy" alt="Mac 版 CCKit 设置界面，带有 Node.js 和 Claude Code 的安装按钮">
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2>功能一览</h2>
+
+    <div class="group">
+      <h3>安装</h3>
+      <dl>
+        <dt>前置程序安装</dt><dd>从官网下载 Node.js、Git、Python 和 Claude Code，并注册到 PATH。</dd>
+        <dt>修复 PATH</dt><dd>找不到 <code>claude</code> 或 <code>node</code> 时，会找到安装位置并重新加回去。</dd>
+        <dt><code>ccd</code> 快捷命令</dt><dd>在任意文件夹输入 <code>ccd</code>，即可免权限确认启动 Claude Code。</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>登录与 API 密钥</h3>
+      <dl>
+        <dt>登录检查</dt><dd>查看并发起订阅登录，检查、保存或清除 API 密钥。</dd>
+        <dt>按会话设置 API</dt><dd>把 OpenRouter 和 Anthropic 密钥存成配置，每个会话用各自的密钥和模型打开。</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>打开会话</h3>
+      <dl>
+        <dt>新建会话</dt><dd>选择文件夹、名称、远程控制、管理和 API 配置，一步打开。</dd>
+        <dt>打开已关闭的会话</dt><dd>从列表里选一个旧会话继续对话，无需 <code>claude --resume</code>。</dd>
+        <dt>管理与全部继续打开</dt><dd>把每天用的会话放进“管理”，一次全部重新打开。</dd>
+        <dt>重启后恢复</dt><dd>重启前打开的会话会在登录后自动恢复。(Windows)</dd>
+        <dt>从应用打开</dt><dd>在 Claude 手机或桌面应用里说“用 CCKit 打开 shop-api 会话”，它就会在你的电脑上打开。</dd>
+        <dt>代码模式</dt><dd>以 Claude Code 的实验性代码模式新建会话。</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>管理会话</h3>
+      <dl>
+        <dt>控制面板</dt><dd>“管理”“运行中”“已关闭”“全部”标签页，状态颜色，以及多会话批量操作。</dd>
+        <dt>分组与搜索</dt><dd>把会话分到不同颜色的分组，按标题、文件夹或分组查找。</dd>
+        <dt>右键菜单</dt><dd>重启、远程控制、管理、转后台、打开文件夹、复制会话ID，集中在一处。</dd>
+        <dt>转后台与显示画面</dt><dd>把会话转到无窗口的后台运行，需要时再显示出来。</dd>
+        <dt>子代理</dt><dd>点击“状态”列里的“子代理 N”，查看哪些代理正在工作。</dd>
+        <dt>重命名</dt><dd>双击标题即可重命名会话。</dd>
+        <dt>保留期限</dt><dd>修改 Claude Code 保留对话的时长。已删除的对话会标为“已过期”。</dd>
+        <dt>桌面应用会话</dt><dd>Claude Code 桌面应用里的会话也会出现在列表中。</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>远程控制</h3>
+      <dl>
+        <dt>一个开关</dt><dd>用手机或 claude.ai/code 操作电脑上的会话。每个会话可单独开关。</dd>
+        <dt>重新打开即恢复</dt><dd>开着远程控制关闭的会话，再次打开时会自动恢复远程控制。</dd>
+        <dt>保持唤醒</dt><dd>防止电脑休眠，并让空闲的远程会话保持连接。</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>日常小功能</h3>
+      <dl>
+        <dt>粘贴图片</dt><dd>截图后按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>(Mac 上为 <kbd>⌃</kbd><kbd>⇧</kbd><kbd>V</kbd>)，图片会被保存，路径自动输入到终端。</dd>
+        <dt>公告与更新</dt><dd>在面板里阅读 CCKit 动态，从弹窗安装更新。</dd>
+        <dt>四种语言</dt><dd>英语、韩语、日语和中文。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="remote">
+    <div>
+      <h2>电脑上的会话，在手机上继续</h2>
+      <p>为会话打开远程控制后，它会出现在 claude.ai/code 和 Claude 应用里。在沙发上、地铁上或另一个房间都能接着干活。</p>
+    </div>
+    <img src="../images/remote-5-web.png" width="1202" height="801" loading="lazy" alt="在网页浏览器的 claude.ai/code 中打开的 CCKit 会话">
+  </section>
+
+  <section class="last">
+    <h2>随时可以开始</h2>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.exe">下载 Windows 版</a>
+      <a class="btn" href="#start" data-os="mac">在 Mac 上安装</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>由韩国的一位 Claude Code 讲师制作。与 Anthropic 无关。Claude 和 Claude Code 是 Anthropic 的商标。</p>
+  <p><a href="https://github.com/hull-kr/Claude-Code-Kit">GitHub</a> <a href="https://github.com/hull-kr/Claude-Code-Kit/releases">版本发布</a> <a href="https://github.com/hull-kr/Claude-Code-Kit/blob/main/README.ko.md" lang="ko">한국어 설명서</a> <a href="https://github.com/hull-kr/Claude-Code-Kit-Mac">Mac 版 GitHub</a></p>
+</footer>
+
+<script>
+fetch("https://api.github.com/repos/hull-kr/Claude-Code-Kit/releases/latest")
+  .then(r => r.ok ? r.json() : null)
+  .then(j => { if (j && j.tag_name) document.getElementById("ver").textContent = "最新：" + j.tag_name; })
+  .catch(() => {});
+
+// 탭 - 고르면 그 운영체제 설치 순서만 보인다
+const tabs = [document.getElementById("tab-win"), document.getElementById("tab-mac")];
+function pick(os, focus) {
+  tabs.forEach(t => {
+    const on = t.id === "tab-" + os;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    if (on && focus) t.focus();
+  });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => pick(t.id.slice(4)));
+  t.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") pick(tabs[(i + 1) % 2].id.slice(4), true);
+  });
+});
+document.querySelectorAll('[data-os="mac"]').forEach(a => a.addEventListener("click", () => pick("mac")));
+
+// 맥에서 열면 맥 단추를 앞세운다
+if (/Mac/i.test(navigator.platform || navigator.userAgent)) {
+  pick("mac");
+  const w = document.getElementById("btn-win"), m = document.getElementById("btn-mac");
+  w.classList.remove("primary"); m.classList.add("primary");
+  m.parentNode.insertBefore(m, w);
+}
+
+// 명령 복사
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(() => {
+    b.textContent = "已复制";
+    setTimeout(() => b.textContent = "复制", 1600);
+  });
+}));
+</script>
+</body>
+</html>

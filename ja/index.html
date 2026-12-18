@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCKit - Windows・Mac で Claude Code を一括セットアップ</title>
+<meta name="description" content="CCKit は Windows と Mac に Claude Code を一度でセットアップし、セッションを開く・閉じる・再開する・リモート操作するためのコントロールパネルを提供します。">
+<meta property="og:title" content="CCKit - Windows・Mac で Claude Code を一括セットアップ">
+<meta property="og:description" content="Node.js・Git・Python・Claude Code をひとつのインストーラーで。すべてのセッションを扱うコントロールパネル付き。">
+<meta property="og:image" content="https://cckit.net/images/panel.png">
+<meta property="og:url" content="https://cckit.net/ja/">
+<link rel="canonical" href="https://cckit.net/ja/">
+<link rel="alternate" hreflang="en" href="https://cckit.net/">
+<link rel="alternate" hreflang="ko" href="https://cckit.net/ko/">
+<link rel="alternate" hreflang="ja" href="https://cckit.net/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://cckit.net/zh/">
+<link rel="alternate" hreflang="x-default" href="https://cckit.net/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%238B6CF6'/><path d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="CCKit ホーム">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z"/></svg>
+    CCKit
+  </a>
+  <nav aria-label="メインメニュー">
+    <a href="#why">開発の理由</a>
+    <a href="#start">はじめかた</a>
+    <a href="#features">機能</a>
+    <a href="https://github.com/hull-kr/Claude-Code-Kit">GitHub</a>
+    <span class="langs" role="group" aria-label="言語">
+      <a href="/" hreflang="en" lang="en">EN</a>
+      <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
+      <a href="/ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+      <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+    </span>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <p class="replaced" aria-label="CCKit が代わりに入力するコマンド">
+      <s>claude --resume</s> <s>/remote-control</s> <s>/bg</s> <s>/rename</s> <s>claude agents</s>
+    </p>
+    <h1>セットアップに悩まず、Claude Code を。</h1>
+    <p class="lede">CCKit が Node.js・Git・Python・Claude Code をまとめてインストールし、Windows のタスクトレイや Mac のメニューバーにコントロールパネルを置きます。セッションを開く・閉じる・再開する・名前を変える・リモート操作する、すべてコマンドではなくクリックで。</p>
+    <div class="cta">
+      <a class="btn primary" id="btn-win" href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.exe">Windows 版をダウンロード</a>
+      <a class="btn" id="btn-mac" href="#start" data-os="mac">Mac にインストール</a>
+    </div>
+    <p class="meta">無料。Windows 10・11、macOS 12 以降(Apple シリコン・Intel)。<span id="ver"></span></p>
+  </section>
+
+  <figure class="shot">
+    <img src="../images/panel.png" width="2600" height="1040" alt="5 つの Claude Code セッションがグループ・状態・フォルダー・リモート状態と「閉じる」「bgへ」ボタン付きで並ぶ CCKit コントロールパネル">
+  </figure>
+
+  <section class="why" id="why">
+    <h2>開発の理由</h2>
+    <div class="why-body">
+      <p>CCKit は、インストールに手を焼いていた Claude Code・AI エージェントの講師が作りました。</p>
+      <p>Claude Code はターミナルで使うツールです。初めて触る非開発者はインストールでつまずくことが多く、そのたびに実際の授業時間が <strong>2~3 時間</strong>も削られていました。</p>
+      <p>そこで、すべてを一度にセットアップするインストーラーにまとめました。授業で使ううちにセッション管理をはじめ多くの機能が必要になり、今もアップデートを続けています。</p>
+    </div>
+  </section>
+
+  <section class="start" id="start">
+    <h2>はじめかた</h2>
+    <div class="tabs" role="tablist" aria-label="お使いのパソコンを選択">
+      <button role="tab" id="tab-win" aria-controls="pane-win" aria-selected="true">Windows</button>
+      <button role="tab" id="tab-mac" aria-controls="pane-mac" aria-selected="false" tabindex="-1">Mac</button>
+    </div>
+
+    <div class="pane" id="pane-win" role="tabpanel" aria-labelledby="tab-win">
+      <ol class="steps">
+        <li>
+          <h3>インストーラーをダウンロードして実行</h3>
+          <p><a href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.exe">CCKitSetup.exe</a> は新しいアプリのため、青い SmartScreen の警告が出ることがあります。<b>詳細情報</b>をクリックし、<b>実行</b>をクリックしてください。Chrome がファイルをブロックしたら <a href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.zip">zip</a> をどうぞ。</p>
+          <img src="../images/smartscreen.png" width="1040" height="485" loading="lazy" alt="「詳細情報」リンクと「実行」ボタンのある Windows SmartScreen 画面">
+        </li>
+        <li>
+          <h3>Claude Code に必要なものをインストール</h3>
+          <p>Node.js・Git・Python・Claude Code をそれぞれの公式サイトから取得し、PATH も設定します。インストール済みのものはスキップします。</p>
+          <img src="../images/setup-tasks.png" width="1100" height="640" loading="lazy" alt="Node.js・Git・Python・Claude Code のチェックボックスがあるインストーラー画面">
+        </li>
+        <li>
+          <h3>タスクトレイからパネルを開く</h3>
+          <p>タスクトレイの CCKit アイコンをクリックします。新しいセッションを始めるか、閉じたセッションを選んで続きから再開できます。</p>
+          <img src="../images/tray.png" width="738" height="355" loading="lazy" alt="Windows の時計の横にある CCKit のトレイメニュー">
+        </li>
+      </ol>
+    </div>
+
+    <div class="pane" id="pane-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
+      <ol class="steps">
+        <li>
+          <h3>ターミナルに 1 行貼り付ける</h3>
+          <p>ターミナルを開いてこれを貼り付け、Return を押します。Apple シリコンか Intel かに合ったビルドが自動で選ばれます。</p>
+          <div class="cmd">
+            <code id="mac-cmd">curl -fsSL https://github.com/hull-kr/Claude-Code-Kit-Mac/releases/latest/download/install.sh | bash</code>
+            <button type="button" class="copy" data-copy="mac-cmd">コピー</button>
+          </div>
+          <p class="note">ターミナルからインストールすると「開発元が未確認」のブロックを避けられます。アップデートも同じ行をもう一度実行するだけです。</p>
+        </li>
+        <li>
+          <h3>メニューバーからパネルを開く</h3>
+          <p>画面右上の ✦ アイコンをクリックし、<b>コントロールパネル</b>を選びます。初めてセッションを開くとき、CCKit にターミナルの操作を許可するか macOS が尋ねたら<b>許可</b>をクリックしてください。</p>
+        </li>
+        <li>
+          <h3>Claude Code に必要なものをインストール</h3>
+          <p><b>設定</b>の「前提プログラム」に Node.js・Python・Git・Claude Code が表示されます。Homebrew と Anthropic 公式スクリプトで、それぞれワンクリックでインストールできます。</p>
+          <img src="../images/mac-settings-prereq.png" width="1440" height="728" loading="lazy" alt="Node.js と Claude Code のインストールボタンがある Mac 版 CCKit の設定画面">
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2>できること</h2>
+
+    <div class="group">
+      <h3>セットアップ</h3>
+      <dl>
+        <dt>前提プログラムのインストール</dt><dd>Node.js・Git・Python・Claude Code を公式サイトから取得し、PATH に登録します。</dd>
+        <dt>PATH の修復</dt><dd><code>claude</code> や <code>node</code> が見つからないとき、インストール先を探して元に戻します。</dd>
+        <dt><code>ccd</code> ショートカット</dt><dd>どのフォルダーでも <code>ccd</code> と打てば、権限確認なしで Claude Code が起動します。</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>ログインと API キー</h3>
+      <dl>
+        <dt>ログイン確認</dt><dd>サブスクリプションのログイン状態を確認してログインでき、API キーの確認・保存・削除もできます。</dd>
+        <dt>セッションごとの API</dt><dd>OpenRouter と Anthropic のキーをプロファイルとして保存し、セッションごとに別のキーとモデルで開けます。</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>セッションを開く</h3>
+      <dl>
+        <dt>新しいセッション</dt><dd>フォルダー・名前・リモートコントロール・管理・API プロファイルを選んで、一度で開きます。</dd>
+        <dt>閉じたセッションを開く</dt><dd>一覧から過去のセッションを選んで会話を続けられます。<code>claude --resume</code> は不要です。</dd>
+        <dt>管理とすべて再開</dt><dd>毎日使うセッションを「管理」に入れておき、まとめて開き直せます。</dd>
+        <dt>再起動後の復元</dt><dd>再起動前に開いていたセッションが、サインインすると戻ってきます。(Windows)</dd>
+        <dt>アプリから開く</dt><dd>Claude のモバイル・デスクトップアプリで「CCKit で shop-api セッションを開いて」と言えば、PC で開きます。</dd>
+        <dt>Code Mode</dt><dd>Claude Code の実験的な Code Mode で新しいセッションを始めます。</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>セッション管理</h3>
+      <dl>
+        <dt>コントロールパネル</dt><dd>「管理」「実行中」「閉じた」「すべて」のタブ、状態の色分け、複数セッションの一括操作。</dd>
+        <dt>グループと検索</dt><dd>セッションを色付きのグループに分け、タイトル・フォルダー・グループで探せます。</dd>
+        <dt>右クリックメニュー</dt><dd>再起動・リモートコントロール・管理・bgへ・フォルダーを開く・セッションIDをコピーをひとまとめに。</dd>
+        <dt>bgへ と 画面表示</dt><dd>セッションをウィンドウなしでバックグラウンドに回し、必要なときに画面に戻せます。</dd>
+        <dt>サブエージェント</dt><dd>「状態」列の「サブ N」をクリックすると、どのエージェントが動いているか分かります。</dd>
+        <dt>名前を変更</dt><dd>タイトルをダブルクリックすると、セッション名を変えられます。</dd>
+        <dt>保存期間</dt><dd>Claude Code が会話を保存する期間を変更できます。削除された会話は「期限切れ」と表示されます。</dd>
+        <dt>デスクトップアプリのセッション</dt><dd>Claude Code デスクトップアプリのセッションも一覧に表示されます。</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>リモートコントロール</h3>
+      <dl>
+        <dt>スイッチひとつ</dt><dd>パソコンのセッションをスマホや claude.ai/code から操作できます。セッションごとにオン・オフできます。</dd>
+        <dt>開き直しても維持</dt><dd>リモートコントロールをオンにしたまま閉じたセッションは、開き直すとまたオンになります。</dd>
+        <dt>スリープさせない</dt><dd>パソコンのスリープを防ぎ、待機中のリモートセッションも接続を保ちます。</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h3>日々の便利機能</h3>
+      <dl>
+        <dt>画像の貼り付け</dt><dd>スクリーンショットを撮って <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>(Mac は <kbd>⌃</kbd><kbd>⇧</kbd><kbd>V</kbd>)を押すと、画像が保存されてそのパスがターミナルに入力されます。</dd>
+        <dt>お知らせとアップデート</dt><dd>パネルで CCKit のお知らせを読み、ポップアップからアップデートをインストールできます。</dd>
+        <dt>4 か国語</dt><dd>英語・韓国語・日本語・中国語。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="remote">
+    <div>
+      <h2>パソコンのセッションをスマホで</h2>
+      <p>セッションのリモートコントロールをオンにすると、claude.ai/code と Claude アプリに表示されます。ソファでも、電車でも、別の部屋でも作業を続けられます。</p>
+    </div>
+    <img src="../images/remote-5-web.png" width="1202" height="801" loading="lazy" alt="Web ブラウザーの claude.ai/code で開いた CCKit セッション">
+  </section>
+
+  <section class="last">
+    <h2>準備ができたら、どうぞ</h2>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/hull-kr/Claude-Code-Kit/releases/latest/download/CCKitSetup.exe">Windows 版をダウンロード</a>
+      <a class="btn" href="#start" data-os="mac">Mac にインストール</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>韓国の Claude Code 講師が作りました。Anthropic とは関係ありません。Claude と Claude Code は Anthropic の商標です。</p>
+  <p><a href="https://github.com/hull-kr/Claude-Code-Kit">GitHub</a> <a href="https://github.com/hull-kr/Claude-Code-Kit/releases">リリース</a> <a href="https://github.com/hull-kr/Claude-Code-Kit/blob/main/README.ko.md" lang="ko">한국어 설명서</a> <a href="https://github.com/hull-kr/Claude-Code-Kit-Mac">Mac 版 GitHub</a></p>
+</footer>
+
+<script>
+fetch("https://api.github.com/repos/hull-kr/Claude-Code-Kit/releases/latest")
+  .then(r => r.ok ? r.json() : null)
+  .then(j => { if (j && j.tag_name) document.getElementById("ver").textContent = "最新: " + j.tag_name; })
+  .catch(() => {});
+
+// 탭 - 고르면 그 운영체제 설치 순서만 보인다
+const tabs = [document.getElementById("tab-win"), document.getElementById("tab-mac")];
+function pick(os, focus) {
+  tabs.forEach(t => {
+    const on = t.id === "tab-" + os;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    if (on && focus) t.focus();
+  });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => pick(t.id.slice(4)));
+  t.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") pick(tabs[(i + 1) % 2].id.slice(4), true);
+  });
+});
+document.querySelectorAll('[data-os="mac"]').forEach(a => a.addEventListener("click", () => pick("mac")));
+
+// 맥에서 열면 맥 단추를 앞세운다
+if (/Mac/i.test(navigator.platform || navigator.userAgent)) {
+  pick("mac");
+  const w = document.getElementById("btn-win"), m = document.getElementById("btn-mac");
+  w.classList.remove("primary"); m.classList.add("primary");
+  m.parentNode.insertBefore(m, w);
+}
+
+// 명령 복사
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(() => {
+    b.textContent = "コピーしました";
+    setTimeout(() => b.textContent = "コピー", 1600);
+  });
+}));
+</script>
+</body>
+</html>

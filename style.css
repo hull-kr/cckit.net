@@ -52,6 +52,18 @@ img { max-width: 100%; height: auto; display: block; }
 .top nav a { color: var(--muted); text-decoration: none; font-size: .98rem; }
 .top nav a:hover { color: var(--text); }
 
+/* 언어 바꾸기 - 지금 언어는 밝게 */
+.langs { display: flex; gap: .2rem; padding-left: 1rem; border-left: 1px solid var(--line); }
+.top nav .langs a { padding: .1rem .45rem; border-radius: 6px; font-size: .9rem; }
+.top nav .langs a[aria-current="page"] { color: var(--text); background: var(--bg-2); }
+
+/* 한중일 - 영문 글꼴에 없는 글자는 그 나라 시스템 글꼴로 */
+html:lang(ko) { --body: "Atkinson Hyperlegible", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; --display: "Bricolage Grotesque", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+html:lang(ja) { --body: "Atkinson Hyperlegible", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif; --display: "Bricolage Grotesque", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif; }
+html:lang(zh-Hans) { --body: "Atkinson Hyperlegible", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; --display: "Bricolage Grotesque", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+html:lang(ko) body, html:lang(ja) body, html:lang(zh-Hans) body { word-break: keep-all; line-break: strict; }
+html:lang(ja) body, html:lang(zh-Hans) body { word-break: normal; }
+
 /* 첫 화면 */
 .hero { max-width: 54rem; margin: 0 auto; padding: 4.5rem 1.5rem 2.5rem; text-align: center; }
 .replaced {
@@ -134,7 +146,8 @@ footer a { color: var(--muted); margin: 0 .6rem; }
   .steps { grid-template-columns: 1fr; }
   .hero { padding-top: 3rem; }
   .top nav { gap: .9rem; }
-  .top nav a:nth-child(-n+3) { display: none; }
+  .top nav > a { display: none; }
+  .langs { padding-left: 0; border-left: 0; }
 }
 
 /* 운영체제 탭 */
